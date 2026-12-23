@@ -18,6 +18,7 @@ flutter create --no-pub --platforms android,ios --org com.claymory --project-nam
 
 flutter pub get
 (cd packages/craft_presentation && flutter gen-l10n)
+(cd packages/craft_data && dart run build_runner build)
 ```
 
 ## Перевірка
@@ -25,6 +26,7 @@ flutter pub get
 ```sh
 flutter analyze
 (cd packages/craft_domain && dart test)
+(cd packages/craft_data && dart test)
 (cd packages/craft_presentation && flutter test)
 (cd app && flutter test)
 ```
@@ -36,3 +38,13 @@ cd app && flutter run
 ```
 
 Після зміни `app_uk.arb` знову виконати `flutter gen-l10n` у `packages/craft_presentation`.
+
+## Зміна таблиць бази
+
+У `packages/craft_data`:
+
+1. Змінити `tables.dart` і збільшити `schemaVersion`.
+2. Виконати `dart run build_runner build`, потім `dart run drift_dev make-migrations`.
+3. Описати міграцію та запустити `dart test`: тести міграцій створює друга команда.
+
+Файли `*.g.dart` і `drift_schemas/` зберігаються в git.

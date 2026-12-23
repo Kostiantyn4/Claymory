@@ -11,3 +11,4 @@ analyzer:
     depend_on_referenced_packages: error
   exclude:
     - "**/l10n/generated/**"
+    - "**/*.g.dart"

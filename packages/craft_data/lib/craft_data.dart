@@ -1,2 +1,5 @@
-/// Шар даних. База Drift і StudioStore з'являться тут у задачі T104.
+/// Реалізація інтерфейсів craft_domain: база та сервіси телефона.
 library;
+
+export 'src/database/drift_studio_store.dart' show DriftStudioStore;
+export 'src/system/new_uuid.dart';

@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Час зберігається текстом ISO 8601 без втрати мілісекунд.
+          store_date_time_values_as_text: true
+          # Для make-migrations: знімки схеми та тести майбутніх міграцій.
+          databases:
+            studio: lib/src/database/studio_database.dart
