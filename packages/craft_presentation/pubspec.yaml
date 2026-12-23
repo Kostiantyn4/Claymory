@@ -13,6 +13,8 @@ dependencies:
     sdk: flutter
   # Точну версію intl визначає flutter_localizations.
   intl: any
+  # Material винесено з Flutter в окремий офіційний пакет.
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

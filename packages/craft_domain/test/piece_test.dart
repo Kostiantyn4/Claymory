@@ -61,7 +61,7 @@ void main() {
         PieceStage.forming,
         PieceStage.drying,
         PieceStage.bisqueFiring,
-        PieceStage.decorating,
+        PieceStage.glazing,
         PieceStage.glazeFiring,
         PieceStage.finished,
       ]);
@@ -93,7 +93,7 @@ void main() {
   });
 
   test('зміна етапу зберігає решту даних', () {
-    final moved = piece(priceMinor: 45000).moveTo(PieceStage.decorating);
+    final moved = piece(priceMinor: 45000).moveTo(PieceStage.glazing);
 
     expect(moved.id, 'piece-1');
     expect(moved.shortCode, '2312-01');

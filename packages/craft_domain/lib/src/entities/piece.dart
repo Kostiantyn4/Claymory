@@ -6,7 +6,7 @@ enum PieceStage {
   forming,
   drying,
   bisqueFiring,
-  decorating,
+  glazing,
   glazeFiring,
   finished;
 
@@ -57,12 +57,16 @@ final class Piece {
 
   bool get isClosed => soldAt != null || quality == PieceQuality.broken;
 
-  /// Чи можна пообіцяти виріб клієнтові.
+  /// Чи показувати виріб як готовий до продажу («Є зараз»).
   ///
   /// Бронь зберігається лише в рядку замовлення, тому виріб про неї не знає
   /// й отримує відповідь ззовні.
   bool isAvailable({required bool isReserved}) =>
-      stage == PieceStage.finished && !isClosed && !isReserved;
+      stage == PieceStage.finished && canBeReserved(isReserved: isReserved);
+
+  /// Чи можна пообіцяти виріб клієнтові. Етап не важливий: річ під замовлення
+  /// часто ще в роботі.
+  bool canBeReserved({required bool isReserved}) => !isClosed && !isReserved;
 
   /// Переводить на будь-який етап: уперед, назад або з пропуском.
   Piece moveTo(PieceStage newStage) {
