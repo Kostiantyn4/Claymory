@@ -8,10 +8,16 @@ environment:
   sdk: ^3.10.0
 
 dependencies:
+  craft_data:
+    path: ../packages/craft_data
+  craft_domain:
+    path: ../packages/craft_domain
   craft_presentation:
     path: ../packages/craft_presentation
   flutter:
     sdk: flutter
+  # Знаходить закриту папку застосунку.
+  path_provider: ^2.1.7
 
 dev_dependencies:
   flutter_test:

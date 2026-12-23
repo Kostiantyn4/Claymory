@@ -18,6 +18,24 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    registerAppSettings(with: engineBridge.applicationRegistrar.messenger())
+  }
+
+  /// Відкриває сторінку Claymory в Налаштуваннях, де вмикають камеру.
+  private func registerAppSettings(with messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(
+      name: "com.claymory/app_settings",
+      binaryMessenger: messenger
+    )
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "open", let url = URL(string: UIApplication.openSettingsURLString)
+      else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      UIApplication.shared.open(url)
+      result(nil)
+    }
   }
 
   /// Створює папку для бази, фото й аудіо та виключає її з копії iCloud:

@@ -267,6 +267,102 @@ abstract class AppLocalizations {
   /// In uk, this message translates to:
   /// **'Тут будуть відпочинок, нагадування й резервна копія'**
   String get settingsEmptyTitle;
+
+  /// Назва кнопки, що закриває екран зйомки
+  ///
+  /// In uk, this message translates to:
+  /// **'Закрити камеру'**
+  String get captureClose;
+
+  /// Назва затвора для екранного читача
+  ///
+  /// In uk, this message translates to:
+  /// **'Сфотографувати'**
+  String get captureShutter;
+
+  /// Зберегти виріб без фото
+  ///
+  /// In uk, this message translates to:
+  /// **'Без фото'**
+  String get captureWithoutPhoto;
+
+  /// Заголовок після збереження
+  ///
+  /// In uk, this message translates to:
+  /// **'Виріб збережено'**
+  String get captureSavedTitle;
+
+  /// Короткий код нового виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Код {code}'**
+  String captureSavedCode(String code);
+
+  /// Закриває екран після збереження
+  ///
+  /// In uk, this message translates to:
+  /// **'Готово'**
+  String get captureDone;
+
+  /// Немає дозволу на камеру
+  ///
+  /// In uk, this message translates to:
+  /// **'Камера поки вимкнена'**
+  String get captureDeniedTitle;
+
+  /// Пояснення, коли немає дозволу на камеру
+  ///
+  /// In uk, this message translates to:
+  /// **'Дозволь її в налаштуваннях телефона або збережи виріб без фото.'**
+  String get captureDeniedMessage;
+
+  /// Веде до налаштувань телефона
+  ///
+  /// In uk, this message translates to:
+  /// **'Відкрити Налаштування'**
+  String get captureOpenSettings;
+
+  /// Камери немає або вона зайнята
+  ///
+  /// In uk, this message translates to:
+  /// **'Камера зараз недоступна'**
+  String get captureUnavailableTitle;
+
+  /// Пояснення, коли камера недоступна
+  ///
+  /// In uk, this message translates to:
+  /// **'Виріб можна зберегти й без фото.'**
+  String get captureUnavailableMessage;
+
+  /// Повідомлення після невдалого знімка
+  ///
+  /// In uk, this message translates to:
+  /// **'Фото не збереглося. Спробуй ще раз.'**
+  String get capturePhotoFailed;
+
+  /// Повідомлення після невдалого збереження без фото
+  ///
+  /// In uk, this message translates to:
+  /// **'Виріб не зберігся. Спробуй ще раз.'**
+  String get capturePieceFailed;
+
+  /// Фото записано, а виріб ні
+  ///
+  /// In uk, this message translates to:
+  /// **'Фото в безпеці, виріб ще ні'**
+  String get capturePhotoKeptTitle;
+
+  /// Пояснення, коли фото записано, а виріб ні
+  ///
+  /// In uk, this message translates to:
+  /// **'Спробуй ще раз. Або закрий, і виріб з’явиться сам під час наступного запуску.'**
+  String get capturePhotoKeptMessage;
+
+  /// Повторює збереження
+  ///
+  /// In uk, this message translates to:
+  /// **'Спробувати ще раз'**
+  String get captureRetry;
 }
 
 class _AppLocalizationsDelegate

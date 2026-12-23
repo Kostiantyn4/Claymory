@@ -1,4 +1,9 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Пакет камери просить ще мікрофон і спільну пам'ять телефона.
+         Для фото вони не потрібні. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
     <!-- Копію в Google Drive вимкнено: у базі є адреси клієнтів. -->
     <application
         android:label="Claymory"

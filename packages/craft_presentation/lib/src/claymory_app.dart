@@ -2,12 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import 'capture/capture_dependencies.dart';
 import 'shell/app_shell.dart';
 import 'theme/claymory_theme.dart';
 
 /// Корінь інтерфейсу: локалізація, теми та оболонка з вкладками.
 class ClaymoryApp extends StatelessWidget {
-  const ClaymoryApp({super.key});
+  const ClaymoryApp({required this.capture, super.key});
+
+  final CaptureDependencies capture;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class ClaymoryApp extends StatelessWidget {
       // Темна чи світла тема залежить від налаштування телефона.
       theme: ClaymoryTheme.light(defaultTargetPlatform),
       darkTheme: ClaymoryTheme.dark(defaultTargetPlatform),
-      home: const AppShell(),
+      home: AppShell(capture: capture),
     );
   }
 }

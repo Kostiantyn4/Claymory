@@ -5,6 +5,8 @@ import 'package:craft_presentation/src/widgets/claymory_icon.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_capture.dart';
+
 const _shelfText = 'Полиця чекає на перший виріб';
 const _workText = 'Тут буде все, що ти зараз робиш';
 const _ordersText = 'Тут буде, кому що обіцяно';
@@ -18,7 +20,7 @@ Finder _menuItem(String label) =>
     find.descendant(of: find.byType(AddMenu), matching: find.text(label));
 
 Future<void> _openApp(WidgetTester tester) async {
-  await tester.pumpWidget(const ClaymoryApp());
+  await tester.pumpWidget(ClaymoryApp(capture: FakeCapture().dependencies));
   await tester.pumpAndSettle();
 }
 
@@ -86,7 +88,7 @@ void main() {
     await _openApp(tester);
 
     await _tap(tester, _addButton);
-    await tester.tap(_menuItem('Виріб'));
+    await tester.tap(_menuItem('Замовлення'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 

@@ -106,4 +106,56 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsEmptyTitle =>
       'Тут будуть відпочинок, нагадування й резервна копія';
+
+  @override
+  String get captureClose => 'Закрити камеру';
+
+  @override
+  String get captureShutter => 'Сфотографувати';
+
+  @override
+  String get captureWithoutPhoto => 'Без фото';
+
+  @override
+  String get captureSavedTitle => 'Виріб збережено';
+
+  @override
+  String captureSavedCode(String code) {
+    return 'Код $code';
+  }
+
+  @override
+  String get captureDone => 'Готово';
+
+  @override
+  String get captureDeniedTitle => 'Камера поки вимкнена';
+
+  @override
+  String get captureDeniedMessage =>
+      'Дозволь її в налаштуваннях телефона або збережи виріб без фото.';
+
+  @override
+  String get captureOpenSettings => 'Відкрити Налаштування';
+
+  @override
+  String get captureUnavailableTitle => 'Камера зараз недоступна';
+
+  @override
+  String get captureUnavailableMessage => 'Виріб можна зберегти й без фото.';
+
+  @override
+  String get capturePhotoFailed => 'Фото не збереглося. Спробуй ще раз.';
+
+  @override
+  String get capturePieceFailed => 'Виріб не зберігся. Спробуй ще раз.';
+
+  @override
+  String get capturePhotoKeptTitle => 'Фото в безпеці, виріб ще ні';
+
+  @override
+  String get capturePhotoKeptMessage =>
+      'Спробуй ще раз. Або закрий, і виріб з’явиться сам під час наступного запуску.';
+
+  @override
+  String get captureRetry => 'Спробувати ще раз';
 }

@@ -15,6 +15,7 @@ enum ClaymoryIcons {
   settings,
   chevron,
   back,
+  close,
 }
 
 /// Значок без власного підпису: назву для екранного читача дає кнопка.

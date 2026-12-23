@@ -1,6 +1,41 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:craft_data/craft_data.dart';
+import 'package:craft_domain/craft_domain.dart';
 import 'package:craft_presentation/craft_presentation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:path_provider/path_provider.dart';
 
-void main() {
-  runApp(const ClaymoryApp());
+import 'app_settings.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final studioFolder = await _openStudioFolder();
+  final capturePiece = CapturePiece(
+    store: DriftStudioStore.open(File('${studioFolder.path}/studio.sqlite')),
+    files: StudioPhotoFiles(studioFolder),
+    newId: newUuid,
+    now: DateTime.now,
+  );
+  // Перший екран на це не чекає.
+  unawaited(capturePiece.recover());
+
+  runApp(
+    ClaymoryApp(
+      capture: CaptureDependencies(
+        capturePiece: capturePiece,
+        createCamera: DeviceCamera.new,
+        openAppSettings: openAppSettings,
+      ),
+    ),
+  );
+}
+
+/// Єдина папка з даними. На iPhone її вже створив і виключив з iCloud
+/// AppDelegate.swift, на Android вона з'являється тут.
+Future<Directory> _openStudioFolder() async {
+  final support = await getApplicationSupportDirectory();
+  return Directory('${support.path}/studio').create(recursive: true);
 }

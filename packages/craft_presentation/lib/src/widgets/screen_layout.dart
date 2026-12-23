@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/claymory_theme.dart';
 import '../theme/design_tokens.dart';
+import 'circle_icon_button.dart';
 import 'claymory_icon.dart';
 
 /// Заголовок і вміст екрана. Вміст займає решту висоти, а якщо не вміщується,
@@ -60,7 +60,11 @@ class _ScreenHeader extends StatelessWidget {
       child: Row(
         children: [
           if (showBack) ...[
-            const _BackButton(),
+            CircleIconButton(
+              icon: ClaymoryIcons.back,
+              label: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
             const SizedBox(width: Spacing.sm),
           ],
           Expanded(
@@ -76,40 +80,6 @@ class _ScreenHeader extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Видиме коло менше за зону дотику, як у дизайн-системі.
-class _BackButton extends StatelessWidget {
-  const _BackButton();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
-    return IconButton(
-      onPressed: () => Navigator.of(context).maybePop(),
-      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-      constraints: const BoxConstraints.tightFor(
-        width: Sizes.touchTarget,
-        height: Sizes.touchTarget,
-      ),
-      padding: EdgeInsets.zero,
-      icon: Container(
-        width: Sizes.iconButtonVisible,
-        height: Sizes.iconButtonVisible,
-        alignment: Alignment.center,
-        decoration: ShapeDecoration(
-          color: colors.surfaceContainer,
-          shape: CircleBorder(side: ClaymoryTheme.controlOutline(colors)),
-        ),
-        child: ClaymoryIcon(
-          ClaymoryIcons.back,
-          color: colors.secondary,
-          size: 22,
-        ),
       ),
     );
   }

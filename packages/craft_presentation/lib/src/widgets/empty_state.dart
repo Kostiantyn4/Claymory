@@ -6,10 +6,18 @@ import '../theme/design_tokens.dart';
 
 /// Порожній екран: креветка й спокійне пояснення, що тут буде.
 class EmptyState extends StatelessWidget {
-  const EmptyState({required this.title, this.message, super.key});
+  const EmptyState({
+    required this.title,
+    this.message,
+    this.actions = const [],
+    super.key,
+  });
 
   final String title;
   final String? message;
+
+  /// Кнопки на всю ширину під поясненням.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +53,10 @@ class EmptyState extends StatelessWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+          ],
+          for (final action in actions) ...[
+            SizedBox(height: action == actions.first ? Spacing.xl : Spacing.md),
+            SizedBox(width: double.infinity, child: action),
           ],
         ],
       ),

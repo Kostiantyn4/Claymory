@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:craft_domain/craft_domain.dart';
 
 /// Заміна бази для тестів: після помилки повертає попередній стан.
@@ -7,11 +9,19 @@ final class InMemoryStudioStore implements StudioStore {
 
   Map<String, Piece> _pieces;
   List<StageTransition> _transitions = [];
+  List<Photo> _photos = [];
 
   /// Імітує збій бази під час запису в журнал.
   bool failOnAddTransitions = false;
 
+  /// Імітує збій бази під час запису фото.
+  bool failOnAddPhoto = false;
+
   List<StageTransition> get transitions => List.unmodifiable(_transitions);
+
+  List<Photo> get photos => List.unmodifiable(_photos);
+
+  List<Piece> get pieces => List.unmodifiable(_pieces.values);
 
   Piece piece(String id) => _pieces[id]!;
 
@@ -24,11 +34,13 @@ final class InMemoryStudioStore implements StudioStore {
   ) async {
     final piecesBefore = Map.of(_pieces);
     final transitionsBefore = List.of(_transitions);
+    final photosBefore = List.of(_photos);
     try {
       return await action(_InMemoryTransaction(this));
     } on Object {
       _pieces = piecesBefore;
       _transitions = transitionsBefore;
+      _photos = photosBefore;
       rethrow;
     }
   }
@@ -49,6 +61,21 @@ final class _InMemoryTransaction implements StudioTransaction {
     for (final piece in pieces) {
       _store._pieces[piece.id] = piece;
     }
+  }
+
+  @override
+  Future<int> lastShortCodeNumber(String prefix) async => [
+    0,
+    for (final piece in _store._pieces.values)
+      if (piece.shortCode.split('-') case [final day, final number]
+          when day == prefix)
+        int.parse(number),
+  ].reduce(max);
+
+  @override
+  Future<void> addPhoto(Photo photo) async {
+    if (_store.failOnAddPhoto) throw Exception('Збій запису фото');
+    _store._photos.add(photo);
   }
 
   @override

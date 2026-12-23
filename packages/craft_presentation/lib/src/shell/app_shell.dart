@@ -1,6 +1,9 @@
+import 'package:craft_domain/craft_domain.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../capture/capture_dependencies.dart';
+import '../capture/capture_screen.dart';
 import '../more/more_screen.dart';
 import '../orders/empty_orders_screen.dart';
 import '../shelf/empty_shelf_screen.dart';
@@ -11,7 +14,9 @@ import 'shell_navigation_bar.dart';
 
 /// Оболонка застосунку: вкладки та «+». Завжди відкривається на «Полиці».
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({required this.capture, super.key});
+
+  final CaptureDependencies capture;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -52,7 +57,29 @@ class _AppShellState extends State<AppShell> {
     final action = await showAddMenu(context);
     if (action == null || !mounted) return;
 
-    // Виріб з'явиться в T202, замовлення в T401, ідея в T505.
+    switch (action) {
+      case AddAction.piece:
+        await _openCapture();
+      // Замовлення з'явиться в T401, ідея в T505.
+      case AddAction.order || AddAction.idea:
+        _showComingSoon();
+    }
+  }
+
+  /// З «Полиці» фотографують готове, з інших вкладок те, що ще роблять.
+  Future<void> _openCapture() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => CaptureScreen(
+        dependencies: widget.capture,
+        stage: _selected == ShellTab.shelf
+            ? PieceStage.finished
+            : PieceStage.forming,
+      ),
+    ),
+  );
+
+  void _showComingSoon() {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(

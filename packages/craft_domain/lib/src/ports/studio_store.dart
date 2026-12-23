@@ -1,3 +1,4 @@
+import '../entities/photo.dart';
 import '../entities/piece.dart';
 import '../entities/stage_transition.dart';
 
@@ -18,6 +19,11 @@ abstract interface class StudioTransaction {
   Future<List<Piece>> piecesByIds(Set<String> ids);
 
   Future<void> savePieces(List<Piece> pieces);
+
+  /// Найбільший номер серед коротких кодів, що починаються з [prefix], або 0.
+  Future<int> lastShortCodeNumber(String prefix);
+
+  Future<void> addPhoto(Photo photo);
 
   Future<void> addTransitions(List<StageTransition> transitions);
 

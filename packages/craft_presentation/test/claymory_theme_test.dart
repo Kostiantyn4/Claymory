@@ -4,6 +4,8 @@ import 'package:craft_presentation/src/theme/claymory_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_capture.dart';
+
 const _navy = Color(0xFF1B2670);
 
 void main() {
@@ -17,7 +19,9 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = brightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-      await tester.pumpWidget(const ClaymoryApp());
+      await tester.pumpWidget(
+        ClaymoryApp(capture: FakeCapture().dependencies),
+      );
       await tester.pumpAndSettle();
 
       final theme = Theme.of(tester.element(find.byType(AppShell)));

@@ -1,11 +1,32 @@
+import 'package:craft_domain/craft_domain.dart';
 import 'package:craft_presentation/craft_presentation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('застосунок запускається українською', (tester) async {
-    await tester.pumpWidget(const ClaymoryApp());
+    await tester.pumpWidget(
+      ClaymoryApp(
+        capture: CaptureDependencies(
+          capturePiece: CapturePiece(
+            store: _Unused(),
+            files: _Unused(),
+            newId: () => '',
+            now: DateTime.now,
+          ),
+          createCamera: DeviceCamera.new,
+          openAppSettings: () async {},
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Полиця чекає на перший виріб'), findsOneWidget);
   });
+}
+
+/// Перший екран не звертається ні до бази, ні до файлів.
+final class _Unused implements StudioStore, PhotoFiles {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
 }

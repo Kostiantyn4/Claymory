@@ -48,6 +48,27 @@ final class _DriftTransaction implements StudioTransaction {
   );
 
   @override
+  Future<int> lastShortCodeNumber(String prefix) async {
+    final code = _database.pieces.shortCode;
+    // Числом, а не текстом: інакше після 99 найбільшим лишався б 99.
+    final lastNumber = code.substr(prefix.length + 2).cast<int>().max();
+    // Межі замість LIKE, щоб SQLite шукав за індексом. Крапка в таблиці
+    // символів стоїть одразу після дефіса.
+    final query = _database.selectOnly(_database.pieces)
+      ..addColumns([lastNumber])
+      ..where(
+        code.isBiggerOrEqualValue('$prefix-') &
+            code.isSmallerThanValue('$prefix.'),
+      );
+    final row = await query.getSingle();
+    return row.read(lastNumber) ?? 0;
+  }
+
+  @override
+  Future<void> addPhoto(Photo photo) =>
+      _database.into(_database.photos).insert(photo.toCompanion());
+
+  @override
   Future<void> addTransitions(List<StageTransition> transitions) =>
       _database.batch(
         (batch) => batch.insertAll(_database.stageTransitions, [

@@ -12,6 +12,7 @@ abstract final class Spacing {
 
 abstract final class Corners {
   static const double control = 16;
+  static const double primaryButton = 28;
   static const double sheet = 28;
   static const double navBar = 32;
 }
@@ -21,6 +22,7 @@ abstract final class Sizes {
   static const double iconButtonVisible = 44;
   static const double navBar = 64;
   static const double addButton = 72;
+  static const double shutter = 80;
   static const double controlOutline = 1.5;
 }
 
@@ -29,4 +31,5 @@ abstract final class Sizes {
 abstract final class TextScaleLimits {
   static const double navBar = 1.3;
   static const double screenTitle = 1.4;
+  static const double besideShutter = 1.3;
 }

@@ -120,5 +120,74 @@
   "settingsEmptyTitle": "Тут будуть відпочинок, нагадування й резервна копія",
   "@settingsEmptyTitle": {
     "description": "Тимчасовий текст розділу «Налаштування»"
+  },
+  "captureClose": "Закрити камеру",
+  "@captureClose": {
+    "description": "Назва кнопки, що закриває екран зйомки"
+  },
+  "captureShutter": "Сфотографувати",
+  "@captureShutter": {
+    "description": "Назва затвора для екранного читача"
+  },
+  "captureWithoutPhoto": "Без фото",
+  "@captureWithoutPhoto": {
+    "description": "Зберегти виріб без фото"
+  },
+  "captureSavedTitle": "Виріб збережено",
+  "@captureSavedTitle": {
+    "description": "Заголовок після збереження"
+  },
+  "captureSavedCode": "Код {code}",
+  "@captureSavedCode": {
+    "description": "Короткий код нового виробу",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "captureDone": "Готово",
+  "@captureDone": {
+    "description": "Закриває екран після збереження"
+  },
+  "captureDeniedTitle": "Камера поки вимкнена",
+  "@captureDeniedTitle": {
+    "description": "Немає дозволу на камеру"
+  },
+  "captureDeniedMessage": "Дозволь її в налаштуваннях телефона або збережи виріб без фото.",
+  "@captureDeniedMessage": {
+    "description": "Пояснення, коли немає дозволу на камеру"
+  },
+  "captureOpenSettings": "Відкрити Налаштування",
+  "@captureOpenSettings": {
+    "description": "Веде до налаштувань телефона"
+  },
+  "captureUnavailableTitle": "Камера зараз недоступна",
+  "@captureUnavailableTitle": {
+    "description": "Камери немає або вона зайнята"
+  },
+  "captureUnavailableMessage": "Виріб можна зберегти й без фото.",
+  "@captureUnavailableMessage": {
+    "description": "Пояснення, коли камера недоступна"
+  },
+  "capturePhotoFailed": "Фото не збереглося. Спробуй ще раз.",
+  "@capturePhotoFailed": {
+    "description": "Повідомлення після невдалого знімка"
+  },
+  "capturePieceFailed": "Виріб не зберігся. Спробуй ще раз.",
+  "@capturePieceFailed": {
+    "description": "Повідомлення після невдалого збереження без фото"
+  },
+  "capturePhotoKeptTitle": "Фото в безпеці, виріб ще ні",
+  "@capturePhotoKeptTitle": {
+    "description": "Фото записано, а виріб ні"
+  },
+  "capturePhotoKeptMessage": "Спробуй ще раз. Або закрий, і виріб з’явиться сам під час наступного запуску.",
+  "@capturePhotoKeptMessage": {
+    "description": "Пояснення, коли фото записано, а виріб ні"
+  },
+  "captureRetry": "Спробувати ще раз",
+  "@captureRetry": {
+    "description": "Повторює збереження"
   }
 }
