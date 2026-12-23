@@ -1,0 +1,21 @@
+name: claymory
+description: Застосунок Claymory для Android та iPhone.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  craft_presentation:
+    path: ../packages/craft_presentation
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

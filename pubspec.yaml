@@ -1,0 +1,15 @@
+name: claymory_workspace
+description: Робочий простір Claymory. Пакети мають спільний pubspec.lock.
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - app
+  - packages/craft_domain
+  - packages/craft_data
+  - packages/craft_presentation
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

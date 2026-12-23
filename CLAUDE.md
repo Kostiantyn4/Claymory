@@ -1,4 +1,4 @@
-# CraftSpark: контекст проєкту
+# Claymory: контекст проєкту
 
 @PLAN.md
 @DECISIONS.md

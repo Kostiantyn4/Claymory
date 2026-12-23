@@ -6,3 +6,27 @@
 /.stfolder
 /.stignore
 /.stversions
+# Збірка та кеш
+.dart_tool/
+build/
+.idea/
+*.iml
+.DS_Store
+# Ключі підпису
+key.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+.DS_Store
+
+.dart_tool/
+
+build/
+
+.env
+
+*.jks
+
+key.properties

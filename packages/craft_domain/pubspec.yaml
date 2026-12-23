@@ -1,0 +1,11 @@
+name: craft_domain
+description: Сутності та правила майстерні. Чистий Dart без Flutter і бази.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+
+dev_dependencies:
+  # Нижня межа навмисно широка: flutter_test фіксує сумісну версію test_api.
+  test: ^1.25.0

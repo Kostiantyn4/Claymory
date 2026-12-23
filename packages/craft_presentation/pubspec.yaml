@@ -1,0 +1,23 @@
+name: craft_presentation
+description: Екрани й тексти Claymory. Не залежить від craft_data.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Точну версію intl визначає flutter_localizations.
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  generate: true
+  uses-material-design: true

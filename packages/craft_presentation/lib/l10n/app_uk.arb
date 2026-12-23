@@ -1,0 +1,20 @@
+{
+  "@@locale": "uk",
+  "appTitle": "Claymory",
+  "@appTitle": {
+    "description": "Назва застосунку в системі"
+  },
+  "shelfEmptyTitle": "Полиця чекає на перший виріб",
+  "@shelfEmptyTitle": {
+    "description": "Порожня вкладка «Полиця»"
+  },
+  "shelfPieceCount": "{count, plural, one{{count} виріб} few{{count} вироби} many{{count} виробів} other{{count} виробу}}",
+  "@shelfPieceCount": {
+    "description": "Кількість виробів на полиці",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

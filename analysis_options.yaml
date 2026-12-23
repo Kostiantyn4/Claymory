@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Тримає межі шарів: у спільному робочому просторі Dart інакше дозволив би
+    # імпортувати пакет, якого немає в pubspec.yaml цього модуля.
+    depend_on_referenced_packages: error
+  exclude:
+    - "**/l10n/generated/**"
