@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Копію в Google Drive вимкнено: у базі є адреси клієнтів. -->
     <application
-        android:label="claymory"
+        android:label="Claymory"
+        android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
