@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # Малює щупальця, креветку та значки з файлів SVG.
+  flutter_svg: ^2.6.0
   # Точну версію intl визначає flutter_localizations.
   intl: any
   # Material винесено з Flutter в окремий офіційний пакет.
@@ -23,3 +25,20 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/art/
+    - assets/icons/
+  # Шрифт для Android лежить у застосунку, тому нічого не завантажується.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+  licenses:
+    - assets/fonts/OFL.txt

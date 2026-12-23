@@ -111,6 +111,162 @@ abstract class AppLocalizations {
   /// In uk, this message translates to:
   /// **'{count, plural, one{{count} виріб} few{{count} вироби} many{{count} виробів} other{{count} виробу}}'**
   String shelfPieceCount(int count);
+
+  /// Вкладка з готовими виробами
+  ///
+  /// In uk, this message translates to:
+  /// **'Полиця'**
+  String get tabShelf;
+
+  /// Вкладка з виробами, які ще роблять
+  ///
+  /// In uk, this message translates to:
+  /// **'Робота'**
+  String get tabWork;
+
+  /// Вкладка із замовленнями клієнтів
+  ///
+  /// In uk, this message translates to:
+  /// **'Замовлення'**
+  String get tabOrders;
+
+  /// Вкладка з ідеями, скринею перемог і налаштуваннями
+  ///
+  /// In uk, this message translates to:
+  /// **'Ще'**
+  String get tabMore;
+
+  /// Назва кнопки «+» для екранного читача
+  ///
+  /// In uk, this message translates to:
+  /// **'Додати'**
+  String get addButtonLabel;
+
+  /// Заголовок меню «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'Що додамо?'**
+  String get addMenuTitle;
+
+  /// Пункт меню «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'Виріб'**
+  String get addMenuPieceTitle;
+
+  /// Пояснення пункту «Виріб»
+  ///
+  /// In uk, this message translates to:
+  /// **'Зберегти те, що створено'**
+  String get addMenuPieceHint;
+
+  /// Пункт меню «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'Замовлення'**
+  String get addMenuOrderTitle;
+
+  /// Пояснення пункту «Замовлення»
+  ///
+  /// In uk, this message translates to:
+  /// **'Записати домовленість із клієнтом'**
+  String get addMenuOrderHint;
+
+  /// Пункт меню «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'Ідея'**
+  String get addMenuIdeaTitle;
+
+  /// Пояснення пункту «Ідея»
+  ///
+  /// In uk, this message translates to:
+  /// **'Зберегти натхнення на потім'**
+  String get addMenuIdeaHint;
+
+  /// Кнопка, що закриває меню «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'Закрити'**
+  String get addMenuClose;
+
+  /// Тимчасове повідомлення для дій, яких ще немає
+  ///
+  /// In uk, this message translates to:
+  /// **'Ця дія ще готується'**
+  String get actionComingSoon;
+
+  /// Порожня вкладка «Робота»
+  ///
+  /// In uk, this message translates to:
+  /// **'Тут буде все, що ти зараз робиш'**
+  String get workEmptyTitle;
+
+  /// Порожня вкладка «Замовлення»
+  ///
+  /// In uk, this message translates to:
+  /// **'Тут буде, кому що обіцяно'**
+  String get ordersEmptyTitle;
+
+  /// Пояснення на порожній вкладці «Замовлення»
+  ///
+  /// In uk, this message translates to:
+  /// **'Поділися скріншотом переписки, і замовлення з’явиться саме.'**
+  String get ordersEmptyMessage;
+
+  /// Розділ у вкладці «Ще»
+  ///
+  /// In uk, this message translates to:
+  /// **'Ідеї'**
+  String get moreIdeasTitle;
+
+  /// Пояснення розділу «Ідеї»
+  ///
+  /// In uk, this message translates to:
+  /// **'Усе, що хочеться колись створити'**
+  String get moreIdeasHint;
+
+  /// Розділ у вкладці «Ще»
+  ///
+  /// In uk, this message translates to:
+  /// **'Скриня перемог'**
+  String get moreWinsTitle;
+
+  /// Пояснення розділу «Скриня перемог»
+  ///
+  /// In uk, this message translates to:
+  /// **'Те, що вже вдалося створити'**
+  String get moreWinsHint;
+
+  /// Розділ у вкладці «Ще»
+  ///
+  /// In uk, this message translates to:
+  /// **'Налаштування'**
+  String get moreSettingsTitle;
+
+  /// Пояснення розділу «Налаштування»
+  ///
+  /// In uk, this message translates to:
+  /// **'Твій простір, твої правила'**
+  String get moreSettingsHint;
+
+  /// Порожній розділ «Ідеї»
+  ///
+  /// In uk, this message translates to:
+  /// **'Тут житимуть твої ідеї'**
+  String get ideasEmptyTitle;
+
+  /// Порожній розділ «Скриня перемог»
+  ///
+  /// In uk, this message translates to:
+  /// **'Тут збереться все, що вдалося'**
+  String get winsEmptyTitle;
+
+  /// Тимчасовий текст розділу «Налаштування»
+  ///
+  /// In uk, this message translates to:
+  /// **'Тут будуть відпочинок, нагадування й резервна копія'**
+  String get settingsEmptyTitle;
 }
 
 class _AppLocalizationsDelegate

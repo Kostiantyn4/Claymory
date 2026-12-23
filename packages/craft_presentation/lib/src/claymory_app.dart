@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import 'shelf/empty_shelf_screen.dart';
+import 'shell/app_shell.dart';
+import 'theme/claymory_theme.dart';
 
-/// Корінь інтерфейсу: локалізація та стартовий екран.
+/// Корінь інтерфейсу: локалізація, теми та оболонка з вкладками.
 class ClaymoryApp extends StatelessWidget {
   const ClaymoryApp({super.key});
 
@@ -18,7 +20,10 @@ class ClaymoryApp extends StatelessWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const EmptyShelfScreen(),
+      // Темна чи світла тема залежить від налаштування телефона.
+      theme: ClaymoryTheme.light(defaultTargetPlatform),
+      darkTheme: ClaymoryTheme.dark(defaultTargetPlatform),
+      home: const AppShell(),
     );
   }
 }

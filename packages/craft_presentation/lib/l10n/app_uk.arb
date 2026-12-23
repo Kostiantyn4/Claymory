@@ -16,5 +16,109 @@
         "type": "int"
       }
     }
+  },
+  "tabShelf": "Полиця",
+  "@tabShelf": {
+    "description": "Вкладка з готовими виробами"
+  },
+  "tabWork": "Робота",
+  "@tabWork": {
+    "description": "Вкладка з виробами, які ще роблять"
+  },
+  "tabOrders": "Замовлення",
+  "@tabOrders": {
+    "description": "Вкладка із замовленнями клієнтів"
+  },
+  "tabMore": "Ще",
+  "@tabMore": {
+    "description": "Вкладка з ідеями, скринею перемог і налаштуваннями"
+  },
+  "addButtonLabel": "Додати",
+  "@addButtonLabel": {
+    "description": "Назва кнопки «+» для екранного читача"
+  },
+  "addMenuTitle": "Що додамо?",
+  "@addMenuTitle": {
+    "description": "Заголовок меню «+»"
+  },
+  "addMenuPieceTitle": "Виріб",
+  "@addMenuPieceTitle": {
+    "description": "Пункт меню «+»"
+  },
+  "addMenuPieceHint": "Зберегти те, що створено",
+  "@addMenuPieceHint": {
+    "description": "Пояснення пункту «Виріб»"
+  },
+  "addMenuOrderTitle": "Замовлення",
+  "@addMenuOrderTitle": {
+    "description": "Пункт меню «+»"
+  },
+  "addMenuOrderHint": "Записати домовленість із клієнтом",
+  "@addMenuOrderHint": {
+    "description": "Пояснення пункту «Замовлення»"
+  },
+  "addMenuIdeaTitle": "Ідея",
+  "@addMenuIdeaTitle": {
+    "description": "Пункт меню «+»"
+  },
+  "addMenuIdeaHint": "Зберегти натхнення на потім",
+  "@addMenuIdeaHint": {
+    "description": "Пояснення пункту «Ідея»"
+  },
+  "addMenuClose": "Закрити",
+  "@addMenuClose": {
+    "description": "Кнопка, що закриває меню «+»"
+  },
+  "actionComingSoon": "Ця дія ще готується",
+  "@actionComingSoon": {
+    "description": "Тимчасове повідомлення для дій, яких ще немає"
+  },
+  "workEmptyTitle": "Тут буде все, що ти зараз робиш",
+  "@workEmptyTitle": {
+    "description": "Порожня вкладка «Робота»"
+  },
+  "ordersEmptyTitle": "Тут буде, кому що обіцяно",
+  "@ordersEmptyTitle": {
+    "description": "Порожня вкладка «Замовлення»"
+  },
+  "ordersEmptyMessage": "Поділися скріншотом переписки, і замовлення з’явиться саме.",
+  "@ordersEmptyMessage": {
+    "description": "Пояснення на порожній вкладці «Замовлення»"
+  },
+  "moreIdeasTitle": "Ідеї",
+  "@moreIdeasTitle": {
+    "description": "Розділ у вкладці «Ще»"
+  },
+  "moreIdeasHint": "Усе, що хочеться колись створити",
+  "@moreIdeasHint": {
+    "description": "Пояснення розділу «Ідеї»"
+  },
+  "moreWinsTitle": "Скриня перемог",
+  "@moreWinsTitle": {
+    "description": "Розділ у вкладці «Ще»"
+  },
+  "moreWinsHint": "Те, що вже вдалося створити",
+  "@moreWinsHint": {
+    "description": "Пояснення розділу «Скриня перемог»"
+  },
+  "moreSettingsTitle": "Налаштування",
+  "@moreSettingsTitle": {
+    "description": "Розділ у вкладці «Ще»"
+  },
+  "moreSettingsHint": "Твій простір, твої правила",
+  "@moreSettingsHint": {
+    "description": "Пояснення розділу «Налаштування»"
+  },
+  "ideasEmptyTitle": "Тут житимуть твої ідеї",
+  "@ideasEmptyTitle": {
+    "description": "Порожній розділ «Ідеї»"
+  },
+  "winsEmptyTitle": "Тут збереться все, що вдалося",
+  "@winsEmptyTitle": {
+    "description": "Порожній розділ «Скриня перемог»"
+  },
+  "settingsEmptyTitle": "Тут будуть відпочинок, нагадування й резервна копія",
+  "@settingsEmptyTitle": {
+    "description": "Тимчасовий текст розділу «Налаштування»"
   }
 }

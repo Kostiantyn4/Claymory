@@ -1,26 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../widgets/empty_state.dart';
+import '../widgets/screen_layout.dart';
 
-/// Порожня «Полиця». Вкладки й кнопка «+» з'являться в задачі T201.
+/// Порожня «Полиця».
 class EmptyShelfScreen extends StatelessWidget {
   const EmptyShelfScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              AppLocalizations.of(context).shelfEmptyTitle,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-          ),
-        ),
-      ),
+    final l10n = AppLocalizations.of(context);
+
+    return ScreenLayout(
+      title: l10n.tabShelf,
+      child: EmptyState(title: l10n.shelfEmptyTitle),
     );
   }
 }
