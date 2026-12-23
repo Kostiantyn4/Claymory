@@ -12,6 +12,7 @@ abstract final class Spacing {
 
 abstract final class Corners {
   static const double control = 16;
+  static const double card = 20;
   static const double primaryButton = 28;
   static const double sheet = 28;
   static const double navBar = 32;
@@ -20,6 +21,7 @@ abstract final class Corners {
 abstract final class Sizes {
   static const double touchTarget = 56;
   static const double iconButtonVisible = 44;
+  static const double formRow = 64;
   static const double navBar = 64;
   static const double addButton = 72;
   static const double shutter = 80;

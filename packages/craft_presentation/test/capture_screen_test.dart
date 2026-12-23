@@ -4,6 +4,7 @@ import 'package:craft_presentation/src/capture/capture_screen.dart';
 import 'package:craft_presentation/src/capture/viewfinder.dart';
 import 'package:craft_presentation/src/shell/add_menu.dart';
 import 'package:craft_presentation/src/shell/shell_navigation_bar.dart';
+import 'package:craft_presentation/src/widgets/action_buttons.dart';
 import 'package:craft_presentation/src/widgets/claymory_icon.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,7 +69,7 @@ void main() {
       expect(find.text('Виріб збережено'), findsOneWidget);
       expect(find.text('Код 2312-01'), findsOneWidget);
 
-      await _tap(tester, find.text('Готово'));
+      await _tap(tester, find.widgetWithText(PrimaryButton, 'Готово'));
       expect(find.byType(CaptureScreen), findsNothing);
       expect(fake.store.pieces, hasLength(1));
     });

@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   /// Пояснення, коли немає дозволу на камеру
   ///
   /// In uk, this message translates to:
-  /// **'Дозволь її в налаштуваннях телефона або збережи виріб без фото.'**
+  /// **'Дозволь її в налаштуваннях телефона або візьми готове фото.'**
   String get captureDeniedMessage;
 
   /// Веде до налаштувань телефона
@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// Пояснення, коли камера недоступна
   ///
   /// In uk, this message translates to:
-  /// **'Виріб можна зберегти й без фото.'**
+  /// **'Візьми готове фото або збережи виріб без нього.'**
   String get captureUnavailableMessage;
 
   /// Повідомлення після невдалого знімка
@@ -363,6 +363,102 @@ abstract class AppLocalizations {
   /// In uk, this message translates to:
   /// **'Спробувати ще раз'**
   String get captureRetry;
+
+  /// Кнопка біля затвора: взяти готове фото
+  ///
+  /// In uk, this message translates to:
+  /// **'Галерея'**
+  String get captureGallery;
+
+  /// Замість камери взяти готове фото
+  ///
+  /// In uk, this message translates to:
+  /// **'Взяти фото з галереї'**
+  String get capturePickPhoto;
+
+  /// Пояснення над необов'язковими полями
+  ///
+  /// In uk, this message translates to:
+  /// **'Цього вже досить. Решта за бажанням.'**
+  String get captureSavedHint;
+
+  /// Хрестик на екрані збереженого виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Закрити'**
+  String get captureSavedClose;
+
+  /// Опис фото для екранного читача
+  ///
+  /// In uk, this message translates to:
+  /// **'Фото виробу'**
+  String get capturePhotoLabel;
+
+  /// Не вдалося зберегти етап, назву чи ціну
+  ///
+  /// In uk, this message translates to:
+  /// **'Зміни не збереглися. Спробуй ще раз.'**
+  String get captureDetailsFailed;
+
+  /// Поле з етапом виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Етап'**
+  String get pieceStage;
+
+  /// Заголовок вибору етапу
+  ///
+  /// In uk, this message translates to:
+  /// **'На якому етапі виріб?'**
+  String get pieceStagePickerTitle;
+
+  /// Поле з назвою виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Назва'**
+  String get pieceTitle;
+
+  /// Поле з ціною виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Ціна, ₴'**
+  String get piecePrice;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Ліпка'**
+  String get stageForming;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Сушка'**
+  String get stageDrying;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Перший випал'**
+  String get stageBisqueFiring;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Глазурування'**
+  String get stageGlazing;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Другий випал'**
+  String get stageGlazeFiring;
+
+  /// Етап виробу
+  ///
+  /// In uk, this message translates to:
+  /// **'Готово'**
+  String get stageFinished;
 }
 
 class _AppLocalizationsDelegate

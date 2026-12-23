@@ -44,8 +44,11 @@ final class StudioPhotoFiles implements PhotoFiles {
     final file = _pendingFile(photo);
     if (!await file.exists()) return;
     await _photosFolder.create(recursive: true);
-    await file.rename('${_photosFolder.path}/${photo.fileName}');
+    await file.rename(pathOf(photo.fileName));
   }
+
+  @override
+  String pathOf(String fileName) => '${_photosFolder.path}/$fileName';
 
   File _pendingFile(PendingPhoto photo) =>
       File('${_pendingFolder.path}/${_PendingFileName.format(photo)}');

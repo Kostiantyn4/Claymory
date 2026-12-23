@@ -132,7 +132,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get captureDeniedMessage =>
-      'Дозволь її в налаштуваннях телефона або збережи виріб без фото.';
+      'Дозволь її в налаштуваннях телефона або візьми готове фото.';
 
   @override
   String get captureOpenSettings => 'Відкрити Налаштування';
@@ -141,7 +141,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureUnavailableTitle => 'Камера зараз недоступна';
 
   @override
-  String get captureUnavailableMessage => 'Виріб можна зберегти й без фото.';
+  String get captureUnavailableMessage =>
+      'Візьми готове фото або збережи виріб без нього.';
 
   @override
   String get capturePhotoFailed => 'Фото не збереглося. Спробуй ще раз.';
@@ -158,4 +159,52 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get captureRetry => 'Спробувати ще раз';
+
+  @override
+  String get captureGallery => 'Галерея';
+
+  @override
+  String get capturePickPhoto => 'Взяти фото з галереї';
+
+  @override
+  String get captureSavedHint => 'Цього вже досить. Решта за бажанням.';
+
+  @override
+  String get captureSavedClose => 'Закрити';
+
+  @override
+  String get capturePhotoLabel => 'Фото виробу';
+
+  @override
+  String get captureDetailsFailed => 'Зміни не збереглися. Спробуй ще раз.';
+
+  @override
+  String get pieceStage => 'Етап';
+
+  @override
+  String get pieceStagePickerTitle => 'На якому етапі виріб?';
+
+  @override
+  String get pieceTitle => 'Назва';
+
+  @override
+  String get piecePrice => 'Ціна, ₴';
+
+  @override
+  String get stageForming => 'Ліпка';
+
+  @override
+  String get stageDrying => 'Сушка';
+
+  @override
+  String get stageBisqueFiring => 'Перший випал';
+
+  @override
+  String get stageGlazing => 'Глазурування';
+
+  @override
+  String get stageGlazeFiring => 'Другий випал';
+
+  @override
+  String get stageFinished => 'Готово';
 }

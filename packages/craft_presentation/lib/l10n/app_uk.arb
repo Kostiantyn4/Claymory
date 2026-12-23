@@ -154,7 +154,7 @@
   "@captureDeniedTitle": {
     "description": "Немає дозволу на камеру"
   },
-  "captureDeniedMessage": "Дозволь її в налаштуваннях телефона або збережи виріб без фото.",
+  "captureDeniedMessage": "Дозволь її в налаштуваннях телефона або візьми готове фото.",
   "@captureDeniedMessage": {
     "description": "Пояснення, коли немає дозволу на камеру"
   },
@@ -166,7 +166,7 @@
   "@captureUnavailableTitle": {
     "description": "Камери немає або вона зайнята"
   },
-  "captureUnavailableMessage": "Виріб можна зберегти й без фото.",
+  "captureUnavailableMessage": "Візьми готове фото або збережи виріб без нього.",
   "@captureUnavailableMessage": {
     "description": "Пояснення, коли камера недоступна"
   },
@@ -189,5 +189,69 @@
   "captureRetry": "Спробувати ще раз",
   "@captureRetry": {
     "description": "Повторює збереження"
+  },
+  "captureGallery": "Галерея",
+  "@captureGallery": {
+    "description": "Кнопка біля затвора: взяти готове фото"
+  },
+  "capturePickPhoto": "Взяти фото з галереї",
+  "@capturePickPhoto": {
+    "description": "Замість камери взяти готове фото"
+  },
+  "captureSavedHint": "Цього вже досить. Решта за бажанням.",
+  "@captureSavedHint": {
+    "description": "Пояснення над необов'язковими полями"
+  },
+  "captureSavedClose": "Закрити",
+  "@captureSavedClose": {
+    "description": "Хрестик на екрані збереженого виробу"
+  },
+  "capturePhotoLabel": "Фото виробу",
+  "@capturePhotoLabel": {
+    "description": "Опис фото для екранного читача"
+  },
+  "captureDetailsFailed": "Зміни не збереглися. Спробуй ще раз.",
+  "@captureDetailsFailed": {
+    "description": "Не вдалося зберегти етап, назву чи ціну"
+  },
+  "pieceStage": "Етап",
+  "@pieceStage": {
+    "description": "Поле з етапом виробу"
+  },
+  "pieceStagePickerTitle": "На якому етапі виріб?",
+  "@pieceStagePickerTitle": {
+    "description": "Заголовок вибору етапу"
+  },
+  "pieceTitle": "Назва",
+  "@pieceTitle": {
+    "description": "Поле з назвою виробу"
+  },
+  "piecePrice": "Ціна, ₴",
+  "@piecePrice": {
+    "description": "Поле з ціною виробу"
+  },
+  "stageForming": "Ліпка",
+  "@stageForming": {
+    "description": "Етап виробу"
+  },
+  "stageDrying": "Сушка",
+  "@stageDrying": {
+    "description": "Етап виробу"
+  },
+  "stageBisqueFiring": "Перший випал",
+  "@stageBisqueFiring": {
+    "description": "Етап виробу"
+  },
+  "stageGlazing": "Глазурування",
+  "@stageGlazing": {
+    "description": "Етап виробу"
+  },
+  "stageGlazeFiring": "Другий випал",
+  "@stageGlazeFiring": {
+    "description": "Етап виробу"
+  },
+  "stageFinished": "Готово",
+  "@stageFinished": {
+    "description": "Етап виробу"
   }
 }

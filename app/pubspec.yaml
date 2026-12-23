@@ -16,6 +16,10 @@ dependencies:
     path: ../packages/craft_presentation
   flutter:
     sdk: flutter
+  # Стискає підготовлені фото в JPEG без метаданих.
+  image: ^4.14.0
+  # Системний вибір фото, без доступу до всієї галереї.
+  image_picker: ^1.2.4
   # Знаходить закриту папку застосунку.
   path_provider: ^2.1.7
 

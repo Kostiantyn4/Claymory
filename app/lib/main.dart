@@ -8,14 +8,20 @@ import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app_settings.dart';
+import 'gallery_photo.dart';
+import 'jpeg_encoder.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final studioFolder = await _openStudioFolder();
+  final store = DriftStudioStore.open(
+    File('${studioFolder.path}/studio.sqlite'),
+  );
+  final files = StudioPhotoFiles(studioFolder);
   final capturePiece = CapturePiece(
-    store: DriftStudioStore.open(File('${studioFolder.path}/studio.sqlite')),
-    files: StudioPhotoFiles(studioFolder),
+    store: store,
+    files: files,
     newId: newUuid,
     now: DateTime.now,
   );
@@ -26,7 +32,18 @@ Future<void> main() async {
     ClaymoryApp(
       capture: CaptureDependencies(
         capturePiece: capturePiece,
+        describeNewPiece: DescribeNewPiece(store: store),
+        piecePhotos: PiecePhotos(
+          store: store,
+          files: files,
+          thumbnails: StudioThumbnails(
+            studioFolder,
+            files: files,
+            encodeJpeg: encodeJpeg,
+          ),
+        ),
         createCamera: DeviceCamera.new,
+        pickGalleryPhoto: pickGalleryPhoto,
         openAppSettings: openAppSettings,
       ),
     ),

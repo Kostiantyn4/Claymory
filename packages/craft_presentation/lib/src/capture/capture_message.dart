@@ -7,20 +7,18 @@ import '../widgets/claymory_icon.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/tentacle_backdrop.dart';
 
-/// Спокійне повідомлення замість видошукача: немає камери або вже збережено.
+/// Спокійне повідомлення замість видошукача: немає камери або виріб ще не збережено.
 class CaptureMessage extends StatelessWidget {
   const CaptureMessage({
     required this.title,
     required this.message,
     required this.actions,
-    this.showClose = true,
     super.key,
   });
 
   final String title;
   final String message;
   final List<Widget> actions;
-  final bool showClose;
 
   @override
   Widget build(BuildContext context) {
@@ -35,15 +33,14 @@ class CaptureMessage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (showClose)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: CircleIconButton(
-                          icon: ClaymoryIcons.close,
-                          label: AppLocalizations.of(context).captureClose,
-                          onPressed: () => Navigator.of(context).pop(),
-                        ),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: CircleIconButton(
+                        icon: ClaymoryIcons.close,
+                        label: AppLocalizations.of(context).captureClose,
+                        onPressed: () => Navigator.of(context).pop(),
                       ),
+                    ),
                     Expanded(
                       child: EmptyState(
                         title: title,

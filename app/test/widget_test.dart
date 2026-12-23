@@ -13,7 +13,14 @@ void main() {
             newId: () => '',
             now: DateTime.now,
           ),
+          describeNewPiece: DescribeNewPiece(store: _Unused()),
+          piecePhotos: PiecePhotos(
+            store: _Unused(),
+            files: _Unused(),
+            thumbnails: _UnusedThumbnails(),
+          ),
           createCamera: DeviceCamera.new,
+          pickGalleryPhoto: () async => null,
           openAppSettings: () async {},
         ),
       ),
@@ -26,6 +33,13 @@ void main() {
 
 /// Перший екран не звертається ні до бази, ні до файлів.
 final class _Unused implements StudioStore, PhotoFiles {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      super.noSuchMethod(invocation);
+}
+
+/// Окремо, бо pathOf тут асинхронний, а в PhotoFiles ні.
+final class _UnusedThumbnails implements Thumbnails {
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       super.noSuchMethod(invocation);

@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Щоб фотографувати вироби. Фото лишаються на цьому телефоні.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Щоб узяти готове фото виробу. Застосунок бачить лише те, що ти вибереш.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

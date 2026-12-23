@@ -25,6 +25,12 @@ abstract interface class StudioTransaction {
 
   Future<void> addPhoto(Photo photo);
 
+  /// Фото виробу, найновіші спочатку.
+  Future<List<Photo>> photosOfPiece(String pieceId);
+
+  /// Виправляє етап зйомки в усіх фото виробу.
+  Future<void> setPhotosStage(String pieceId, PieceStage stage);
+
   Future<void> addTransitions(List<StageTransition> transitions);
 
   Future<List<StageTransition>> transitionsByBatch(String batchId);

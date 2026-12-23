@@ -17,6 +17,9 @@ final class InMemoryPhotoFiles implements PhotoFiles {
   }
 
   @override
+  String pathOf(String fileName) => 'photos/$fileName';
+
+  @override
   Future<List<PendingPhoto>> pending() async => List.of(_pending.values);
 
   @override

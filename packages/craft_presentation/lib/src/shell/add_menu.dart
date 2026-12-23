@@ -2,36 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
-import '../theme/motion.dart';
 import '../widgets/claymory_icon.dart';
+import '../widgets/claymory_sheet.dart';
 import '../widgets/menu_card.dart';
 
 /// Що людина вирішила додати через «+».
 enum AddAction { piece, order, idea }
 
 /// Відкриває меню «+». Повертає null, якщо його закрили без вибору.
-Future<AddAction?> showAddMenu(BuildContext context) {
-  final colors = Theme.of(context).colorScheme;
-
-  return showModalBottomSheet<AddAction>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: colors.surface,
-    barrierColor: colors.scrim,
-    elevation: 0,
-    clipBehavior: Clip.antiAlias,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.sheet)),
-    ),
-    sheetAnimationStyle: AnimationStyle(
-      duration: Motion.durationOf(context),
-      reverseDuration: Motion.durationOf(context),
-      curve: Motion.curve,
-    ),
-    builder: (_) => const AddMenu(),
-  );
-}
+Future<AddAction?> showAddMenu(BuildContext context) =>
+    showClaymorySheet(context, builder: (_) => const AddMenu());
 
 class AddMenu extends StatelessWidget {
   const AddMenu({super.key});

@@ -14,6 +14,9 @@ void main() {
     fake = FakeCapture();
     cubit = CaptureCubit(
       capturePiece: fake.capturePiece,
+      describeNewPiece: fake.dependencies.describeNewPiece,
+      piecePhotos: fake.dependencies.piecePhotos,
+      pickGalleryPhoto: fake.dependencies.pickGalleryPhoto,
       camera: fake.camera,
       stage: PieceStage.forming,
     );

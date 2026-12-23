@@ -69,6 +69,22 @@ final class _DriftTransaction implements StudioTransaction {
       _database.into(_database.photos).insert(photo.toCompanion());
 
   @override
+  Future<List<Photo>> photosOfPiece(String pieceId) async {
+    final rows =
+        await (_database.select(_database.photos)
+              ..where((table) => table.pieceId.equals(pieceId))
+              ..orderBy([(table) => OrderingTerm.desc(table.createdAt)]))
+            .get();
+    return [for (final row in rows) row.toDomain()];
+  }
+
+  @override
+  Future<void> setPhotosStage(String pieceId, PieceStage stage) =>
+      (_database.update(_database.photos)
+            ..where((table) => table.pieceId.equals(pieceId)))
+          .write(PhotosCompanion(stage: Value(stage)));
+
+  @override
   Future<void> addTransitions(List<StageTransition> transitions) =>
       _database.batch(
         (batch) => batch.insertAll(_database.stageTransitions, [

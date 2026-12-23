@@ -14,6 +14,7 @@ class Viewfinder extends StatelessWidget {
   const Viewfinder({
     required this.preview,
     required this.onTakePhoto,
+    required this.onPickFromGallery,
     required this.onSaveWithoutPhoto,
     required this.onClose,
     super.key,
@@ -24,6 +25,7 @@ class Viewfinder extends StatelessWidget {
 
   /// Null робить кнопку неактивною.
   final VoidCallback? onTakePhoto;
+  final VoidCallback? onPickFromGallery;
   final VoidCallback? onSaveWithoutPhoto;
   final VoidCallback? onClose;
 
@@ -66,22 +68,22 @@ class Viewfinder extends StatelessWidget {
                   child: Row(
                     spacing: Spacing.sm,
                     children: [
-                      const Spacer(),
+                      Expanded(
+                        child: _SideAction(
+                          alignment: AlignmentDirectional.centerStart,
+                          label: l10n.captureGallery,
+                          onPressed: onPickFromGallery,
+                        ),
+                      ),
                       ShutterButton(
                         label: l10n.captureShutter,
                         onPressed: onTakePhoto,
                       ),
                       Expanded(
-                        child: Align(
+                        child: _SideAction(
                           alignment: AlignmentDirectional.centerEnd,
-                          // Поруч із затвором більший текст не вміститься.
-                          child: MediaQuery.withClampedTextScaling(
-                            maxScaleFactor: TextScaleLimits.besideShutter,
-                            child: SecondaryButton(
-                              label: l10n.captureWithoutPhoto,
-                              onPressed: onSaveWithoutPhoto,
-                            ),
-                          ),
+                          label: l10n.captureWithoutPhoto,
+                          onPressed: onSaveWithoutPhoto,
                         ),
                       ),
                     ],
@@ -91,6 +93,31 @@ class Viewfinder extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Дія збоку від затвора.
+class _SideAction extends StatelessWidget {
+  const _SideAction({
+    required this.alignment,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final AlignmentGeometry alignment;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: alignment,
+      // Поруч із затвором більший текст не вміститься.
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: TextScaleLimits.besideShutter,
+        child: SecondaryButton(label: label, onPressed: onPressed),
       ),
     );
   }

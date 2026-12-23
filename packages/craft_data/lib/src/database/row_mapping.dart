@@ -38,6 +38,17 @@ extension PieceMapping on Piece {
   );
 }
 
+extension PhotoRowMapping on PhotoRow {
+  Photo toDomain() => Photo(
+    id: id,
+    fileName: fileName,
+    createdAt: createdAt,
+    pieceId: pieceId,
+    orderId: orderId,
+    stage: stage,
+  );
+}
+
 extension PhotoMapping on Photo {
   PhotosCompanion toCompanion() => PhotosCompanion.insert(
     id: id,

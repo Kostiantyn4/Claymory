@@ -74,6 +74,28 @@ final class Piece {
     return _copyWith(stage: newStage);
   }
 
+  /// Те, що людина розповіла про щойно доданий виріб. Null означає «порожньо».
+  Piece describe({
+    required PieceStage stage,
+    required String? title,
+    required int? priceMinor,
+  }) {
+    _ensureOpen();
+    return Piece(
+      id: id,
+      shortCode: shortCode,
+      createdAt: createdAt,
+      stage: stage,
+      quality: quality,
+      designId: designId,
+      title: title,
+      priceMinor: priceMinor,
+      soldAt: soldAt,
+      focusDay: focusDay,
+      notes: notes,
+    );
+  }
+
   Piece markBroken() {
     _ensureOpen();
     return _copyWith(quality: PieceQuality.broken);

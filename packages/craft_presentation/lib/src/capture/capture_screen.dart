@@ -9,6 +9,7 @@ import 'capture_cubit.dart';
 import 'capture_dependencies.dart';
 import 'capture_message.dart';
 import 'capture_state.dart';
+import 'saved_piece_form.dart';
 import 'viewfinder.dart';
 
 /// Екран зйомки: один дотик до затвора зберігає виріб на етапі [stage].
@@ -37,6 +38,9 @@ class _CaptureScreenState extends State<CaptureScreen> {
     _camera = widget.dependencies.createCamera();
     _cubit = CaptureCubit(
       capturePiece: widget.dependencies.capturePiece,
+      describeNewPiece: widget.dependencies.describeNewPiece,
+      piecePhotos: widget.dependencies.piecePhotos,
+      pickGalleryPhoto: widget.dependencies.pickGalleryPhoto,
       camera: _camera,
       stage: widget.stage,
     )..open();
@@ -60,7 +64,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
       listener: _showError,
       builder: (context, state) => PopScope(
         // Закриття посеред запису лишило б людину без відповіді.
-        canPop: state is! CaptureSaving,
+        canPop: state is! CaptureSaving && state is! CapturePicking,
         child: Scaffold(body: _buildContent(context, state)),
       ),
     );
@@ -74,7 +78,8 @@ class _CaptureScreenState extends State<CaptureScreen> {
       CaptureReady() => _buildViewfinder(isReady: true),
       CaptureSaving(showsPreview: true) => _buildViewfinder(canClose: false),
       // Запис триває мить: порожнє тло спокійніше за зайвий екран.
-      CaptureSaving(showsPreview: false) => const SizedBox.expand(),
+      CaptureSaving(showsPreview: false) ||
+      CapturePicking() => const SizedBox.expand(),
       CaptureWithoutCamera(issue: CameraIssue.denied) => CaptureMessage(
         title: l10n.captureDeniedTitle,
         message: l10n.captureDeniedMessage,
@@ -82,6 +87,10 @@ class _CaptureScreenState extends State<CaptureScreen> {
           PrimaryButton(
             label: l10n.captureOpenSettings,
             onPressed: _openSettings,
+          ),
+          SecondaryButton(
+            label: l10n.capturePickPhoto,
+            onPressed: _cubit.pickFromGallery,
           ),
           SecondaryButton(
             label: l10n.captureWithoutPhoto,
@@ -94,6 +103,10 @@ class _CaptureScreenState extends State<CaptureScreen> {
         message: l10n.captureUnavailableMessage,
         actions: [
           PrimaryButton(
+            label: l10n.capturePickPhoto,
+            onPressed: _cubit.pickFromGallery,
+          ),
+          SecondaryButton(
             label: l10n.captureWithoutPhoto,
             onPressed: _cubit.saveWithoutPhoto,
           ),
@@ -106,11 +119,11 @@ class _CaptureScreenState extends State<CaptureScreen> {
           PrimaryButton(label: l10n.captureRetry, onPressed: _cubit.retry),
         ],
       ),
-      CaptureSaved(:final piece) => CaptureMessage(
-        title: l10n.captureSavedTitle,
-        message: l10n.captureSavedCode(piece.shortCode),
-        showClose: false,
-        actions: [PrimaryButton(label: l10n.captureDone, onPressed: _close)],
+      CaptureSaved(:final piece, :final photoPath) => SavedPieceForm(
+        piece: piece,
+        photoPath: photoPath,
+        onSave: _cubit.describe,
+        onClose: _close,
       ),
     };
   }
@@ -122,6 +135,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
   }) => Viewfinder(
     preview: showsPreview ? _camera.buildPreview() : null,
     onTakePhoto: isReady ? _cubit.takePhoto : null,
+    onPickFromGallery: isReady ? _cubit.pickFromGallery : null,
     onSaveWithoutPhoto: isReady ? _cubit.saveWithoutPhoto : null,
     onClose: canClose ? _close : null,
   );
@@ -130,6 +144,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
     final error = switch (state) {
       CaptureReady(:final error) => error,
       CaptureWithoutCamera(:final error) => error,
+      CaptureSaved(:final error) => error,
       _ => null,
     };
     if (error == null) return;
@@ -142,6 +157,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
           content: Text(switch (error) {
             CaptureError.photoNotSaved => l10n.capturePhotoFailed,
             CaptureError.pieceNotSaved => l10n.capturePieceFailed,
+            CaptureError.detailsNotSaved => l10n.captureDetailsFailed,
           }),
         ),
       );

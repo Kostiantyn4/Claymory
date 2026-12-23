@@ -2,8 +2,8 @@ import 'package:craft_domain/craft_domain.dart';
 
 import 'capture_camera.dart';
 
-/// Що не вдалося, коли нічого ще не збережено.
-enum CaptureError { photoNotSaved, pieceNotSaved }
+/// Що не вдалося. Екран пояснює це один раз.
+enum CaptureError { photoNotSaved, pieceNotSaved, detailsNotSaved }
 
 sealed class CaptureState {
   const CaptureState();
@@ -29,6 +29,11 @@ final class CaptureWithoutCamera extends CaptureState {
   final CaptureError? error;
 }
 
+/// Відкрито галерею телефона або готується вибране фото.
+final class CapturePicking extends CaptureState {
+  const CapturePicking();
+}
+
 /// Виріб зберігається. Екран у цей час не закривається.
 final class CaptureSaving extends CaptureState {
   const CaptureSaving({required this.showsPreview});
@@ -44,8 +49,13 @@ final class CapturePhotoKept extends CaptureState {
   final PendingPhoto photo;
 }
 
+/// Виріб уже існує, решта деталей за бажанням.
 final class CaptureSaved extends CaptureState {
-  const CaptureSaved(this.piece);
+  const CaptureSaved(this.piece, {this.photoPath, this.error});
 
   final Piece piece;
+
+  /// Null, якщо виріб без фото.
+  final String? photoPath;
+  final CaptureError? error;
 }

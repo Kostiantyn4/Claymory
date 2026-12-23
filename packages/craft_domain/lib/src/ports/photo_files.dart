@@ -30,4 +30,8 @@ abstract interface class PhotoFiles {
 
   /// Переносить знімок до постійних. Повторний виклик нічого не змінює.
   Future<void> publish(PendingPhoto photo);
+
+  /// Повний шлях до постійного файлу. У базі його немає, бо iPhone змінює
+  /// адресу папки застосунку після оновлення.
+  String pathOf(String fileName);
 }

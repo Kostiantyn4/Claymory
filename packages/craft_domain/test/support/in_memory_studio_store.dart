@@ -79,6 +79,29 @@ final class _InMemoryTransaction implements StudioTransaction {
   }
 
   @override
+  Future<List<Photo>> photosOfPiece(String pieceId) async => [
+    for (final photo in _store._photos)
+      if (photo.pieceId == pieceId) photo,
+  ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+  @override
+  Future<void> setPhotosStage(String pieceId, PieceStage stage) async {
+    _store._photos = [
+      for (final photo in _store._photos)
+        if (photo.pieceId == pieceId)
+          Photo(
+            id: photo.id,
+            fileName: photo.fileName,
+            createdAt: photo.createdAt,
+            pieceId: photo.pieceId,
+            stage: stage,
+          )
+        else
+          photo,
+    ];
+  }
+
+  @override
   Future<void> addTransitions(List<StageTransition> transitions) async {
     if (_store.failOnAddTransitions) throw StateError('Збій запису');
     _store._transitions.addAll(transitions);
