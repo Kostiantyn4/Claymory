@@ -424,6 +424,36 @@ abstract class AppLocalizations {
   /// **'Ціна, ₴'**
   String get piecePrice;
 
+  /// Кількість однакових виробів між кнопками «−» і «+»
+  ///
+  /// In uk, this message translates to:
+  /// **'{count} шт'**
+  String pieceCount(int count);
+
+  /// Кількість однакових виробів для екранного читача
+  ///
+  /// In uk, this message translates to:
+  /// **'Кількість виробів: {count}'**
+  String pieceCountLabel(int count);
+
+  /// Кнопка «−» біля кількості
+  ///
+  /// In uk, this message translates to:
+  /// **'Менше'**
+  String get pieceCountLess;
+
+  /// Кнопка «+» біля кількості
+  ///
+  /// In uk, this message translates to:
+  /// **'Більше'**
+  String get pieceCountMore;
+
+  /// Не вдалося створити однакові вироби
+  ///
+  /// In uk, this message translates to:
+  /// **'Серія не збереглася. Спробуй ще раз.'**
+  String get captureSeriesFailed;
+
   /// Етап виробу
   ///
   /// In uk, this message translates to:

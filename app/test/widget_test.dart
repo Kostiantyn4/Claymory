@@ -14,6 +14,7 @@ void main() {
             now: DateTime.now,
           ),
           describeNewPiece: DescribeNewPiece(store: _Unused()),
+          makeSeries: MakeSeries(store: _Unused(), newId: () => ''),
           piecePhotos: PiecePhotos(
             store: _Unused(),
             files: _Unused(),

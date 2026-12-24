@@ -39,6 +39,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
     _cubit = CaptureCubit(
       capturePiece: widget.dependencies.capturePiece,
       describeNewPiece: widget.dependencies.describeNewPiece,
+      makeSeries: widget.dependencies.makeSeries,
       piecePhotos: widget.dependencies.piecePhotos,
       pickGalleryPhoto: widget.dependencies.pickGalleryPhoto,
       camera: _camera,
@@ -123,6 +124,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
         piece: piece,
         photoPath: photoPath,
         onSave: _cubit.describe,
+        onMakeSeries: _cubit.makeSeries,
         onClose: _close,
       ),
     };
@@ -158,6 +160,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
             CaptureError.photoNotSaved => l10n.capturePhotoFailed,
             CaptureError.pieceNotSaved => l10n.capturePieceFailed,
             CaptureError.detailsNotSaved => l10n.captureDetailsFailed,
+            CaptureError.seriesNotSaved => l10n.captureSeriesFailed,
           }),
         ),
       );

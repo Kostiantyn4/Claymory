@@ -79,6 +79,31 @@ final class _DriftTransaction implements StudioTransaction {
   }
 
   @override
+  Future<void> addDesign(Design design) =>
+      _database.into(_database.designs).insert(design.toCompanion());
+
+  @override
+  Future<Photo?> seriesPhotoOf(String pieceId) async {
+    final photos = _database.photos;
+    final designs = _database.designs;
+    final pieces = _database.pieces;
+    final query = _database.select(photos).join([
+      innerJoin(
+        designs,
+        designs.referencePhotoId.equalsExp(photos.id),
+        useColumns: false,
+      ),
+      innerJoin(
+        pieces,
+        pieces.designId.equalsExp(designs.id),
+        useColumns: false,
+      ),
+    ])..where(pieces.id.equals(pieceId));
+    final row = await query.getSingleOrNull();
+    return row?.readTable(photos).toDomain();
+  }
+
+  @override
   Future<void> setPhotosStage(String pieceId, PieceStage stage) =>
       (_database.update(_database.photos)
             ..where((table) => table.pieceId.equals(pieceId)))

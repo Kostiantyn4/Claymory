@@ -3,6 +3,8 @@ import '../ports/studio_store.dart';
 import '../ports/thumbnails.dart';
 
 /// Знаходить на диску найновіше фото виробу.
+///
+/// Виріб без власного фото показує спільне фото своєї серії.
 final class PiecePhotos {
   const PiecePhotos({
     required StudioStore store,
@@ -31,6 +33,8 @@ final class PiecePhotos {
   Future<String?> _latestFileName(String pieceId) =>
       _store.transaction((transaction) async {
         final photos = await transaction.photosOfPiece(pieceId);
-        return photos.firstOrNull?.fileName;
+        final photo =
+            photos.firstOrNull ?? await transaction.seriesPhotoOf(pieceId);
+        return photo?.fileName;
       });
 }

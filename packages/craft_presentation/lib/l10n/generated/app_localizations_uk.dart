@@ -191,6 +191,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String get piecePrice => 'Ціна, ₴';
 
   @override
+  String pieceCount(int count) {
+    return '$count шт';
+  }
+
+  @override
+  String pieceCountLabel(int count) {
+    return 'Кількість виробів: $count';
+  }
+
+  @override
+  String get pieceCountLess => 'Менше';
+
+  @override
+  String get pieceCountMore => 'Більше';
+
+  @override
+  String get captureSeriesFailed => 'Серія не збереглася. Спробуй ще раз.';
+
+  @override
   String get stageForming => 'Ліпка';
 
   @override

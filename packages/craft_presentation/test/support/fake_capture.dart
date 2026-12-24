@@ -23,6 +23,7 @@ final class FakeCapture {
   late final dependencies = CaptureDependencies(
     capturePiece: capturePiece,
     describeNewPiece: DescribeNewPiece(store: store),
+    makeSeries: MakeSeries(store: store, newId: () => 'id-${++_lastId}'),
     piecePhotos: PiecePhotos(
       store: store,
       files: files,
@@ -97,6 +98,7 @@ final class FakePhotoFiles implements PhotoFiles {
 final class FakeStudioStore implements StudioStore, StudioTransaction {
   final List<Piece> pieces = [];
   final List<Photo> photos = [];
+  final List<Design> designs = [];
   bool failOnSave = false;
 
   @override
@@ -131,6 +133,13 @@ final class FakeStudioStore implements StudioStore, StudioTransaction {
     for (final photo in photos)
       if (photo.pieceId == pieceId) photo,
   ];
+
+  @override
+  Future<void> addDesign(Design design) async => designs.add(design);
+
+  /// Спільне фото серії перевіряють тести домену й бази.
+  @override
+  Future<Photo?> seriesPhotoOf(String pieceId) async => null;
 
   /// Етап у фото перевіряють тести домену й бази.
   @override

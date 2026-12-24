@@ -10,6 +10,7 @@ enum ClaymoryIcons {
   box,
   more,
   add,
+  minus,
   piece,
   idea,
   settings,

@@ -33,6 +33,7 @@ Future<void> main() async {
       capture: CaptureDependencies(
         capturePiece: capturePiece,
         describeNewPiece: DescribeNewPiece(store: store),
+        makeSeries: MakeSeries(store: store, newId: newUuid),
         piecePhotos: PiecePhotos(
           store: store,
           files: files,

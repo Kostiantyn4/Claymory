@@ -15,6 +15,7 @@ void main() {
     cubit = CaptureCubit(
       capturePiece: fake.capturePiece,
       describeNewPiece: fake.dependencies.describeNewPiece,
+      makeSeries: fake.dependencies.makeSeries,
       piecePhotos: fake.dependencies.piecePhotos,
       pickGalleryPhoto: fake.dependencies.pickGalleryPhoto,
       camera: fake.camera,

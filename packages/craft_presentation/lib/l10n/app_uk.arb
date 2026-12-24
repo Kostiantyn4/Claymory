@@ -230,6 +230,36 @@
   "@piecePrice": {
     "description": "Поле з ціною виробу"
   },
+  "pieceCount": "{count} шт",
+  "@pieceCount": {
+    "description": "Кількість однакових виробів між кнопками «−» і «+»",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pieceCountLabel": "Кількість виробів: {count}",
+  "@pieceCountLabel": {
+    "description": "Кількість однакових виробів для екранного читача",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pieceCountLess": "Менше",
+  "@pieceCountLess": {
+    "description": "Кнопка «−» біля кількості"
+  },
+  "pieceCountMore": "Більше",
+  "@pieceCountMore": {
+    "description": "Кнопка «+» біля кількості"
+  },
+  "captureSeriesFailed": "Серія не збереглася. Спробуй ще раз.",
+  "@captureSeriesFailed": {
+    "description": "Не вдалося створити однакові вироби"
+  },
   "stageForming": "Ліпка",
   "@stageForming": {
     "description": "Етап виробу"

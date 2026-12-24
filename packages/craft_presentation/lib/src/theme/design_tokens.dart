@@ -34,4 +34,7 @@ abstract final class TextScaleLimits {
   static const double navBar = 1.3;
   static const double screenTitle = 1.4;
   static const double besideShutter = 1.3;
+
+  /// Більший текст ставить сусідні поля одне під одним.
+  static const double fieldsInRow = 1.3;
 }

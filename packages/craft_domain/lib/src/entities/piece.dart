@@ -96,6 +96,18 @@ final class Piece {
     );
   }
 
+  /// Додає виріб до серії зі спільним дизайном [designId].
+  Piece joinSeries(String designId) {
+    _ensureOpen();
+    return _copyWith(designId: designId);
+  }
+
+  /// Ще один такий самий фізичний виріб із власним кодом.
+  Piece copyAs({required String id, required String shortCode}) {
+    _ensureOpen();
+    return _copyWith(id: id, shortCode: shortCode);
+  }
+
   Piece markBroken() {
     _ensureOpen();
     return _copyWith(quality: PieceQuality.broken);
@@ -115,14 +127,21 @@ final class Piece {
     }
   }
 
-  Piece _copyWith({PieceStage? stage, PieceQuality? quality, DateTime? soldAt}) =>
+  Piece _copyWith({
+    String? id,
+    String? shortCode,
+    PieceStage? stage,
+    PieceQuality? quality,
+    String? designId,
+    DateTime? soldAt,
+  }) =>
       Piece(
-        id: id,
-        shortCode: shortCode,
+        id: id ?? this.id,
+        shortCode: shortCode ?? this.shortCode,
         createdAt: createdAt,
         stage: stage ?? this.stage,
         quality: quality ?? this.quality,
-        designId: designId,
+        designId: designId ?? this.designId,
         title: title,
         priceMinor: priceMinor,
         soldAt: soldAt ?? this.soldAt,

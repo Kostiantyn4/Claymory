@@ -10,6 +10,7 @@ import '../theme/design_tokens.dart';
 import '../widgets/action_buttons.dart';
 import '../widgets/circle_icon_button.dart';
 import '../widgets/claymory_icon.dart';
+import '../widgets/count_field.dart';
 import '../widgets/labeled_field.dart';
 import '../widgets/menu_card.dart';
 import '../widgets/tentacle_backdrop.dart';
@@ -22,12 +23,13 @@ typedef SavePieceDetails =
       required int? priceMinor,
     });
 
-/// Виріб уже збережено. Етап, назву й ціну можна додати, а можна пропустити.
+/// Виріб уже збережено. Етап, назву, ціну й кількість можна пропустити.
 class SavedPieceForm extends StatefulWidget {
   const SavedPieceForm({
     required this.piece,
     required this.photoPath,
     required this.onSave,
+    required this.onMakeSeries,
     required this.onClose,
     super.key,
   });
@@ -37,6 +39,9 @@ class SavedPieceForm extends StatefulWidget {
   /// Null, якщо виріб без фото.
   final String? photoPath;
   final SavePieceDetails onSave;
+
+  /// Доповнює виріб до серії. Повертає false, якщо не вдалося.
+  final Future<bool> Function(int size) onMakeSeries;
   final VoidCallback onClose;
 
   @override
@@ -44,11 +49,14 @@ class SavedPieceForm extends StatefulWidget {
 }
 
 class _SavedPieceFormState extends State<SavedPieceForm> {
+  static const double _minWidthForRow = 360;
+
   final _title = TextEditingController();
   final _price = TextEditingController();
   late final AppLifecycleListener _lifecycle;
 
   late PieceStage _stage = widget.piece.stage;
+  int _count = 1;
   bool _isClosing = false;
 
   @override
@@ -110,20 +118,7 @@ class _SavedPieceFormState extends State<SavedPieceForm> {
                           textCapitalization: TextCapitalization.sentences,
                           textInputAction: TextInputAction.next,
                         ),
-                        LabeledField(
-                          label: l10n.piecePrice,
-                          controller: _price,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          inputFormatters: [
-                            // Пропускає лише те, що стане ціною.
-                            FilteringTextInputFormatter.allow(
-                              RegExp(r'^\d{1,7}([.,]\d{0,2})?'),
-                            ),
-                          ],
-                          textInputAction: TextInputAction.done,
-                        ),
+                        _buildPriceAndCount(l10n),
                       ],
                     ),
                   ),
@@ -133,6 +128,47 @@ class _SavedPieceFormState extends State<SavedPieceForm> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Поруч, як у макеті, а на вузькому екрані чи з великим текстом у стовпчик.
+  Widget _buildPriceAndCount(AppLocalizations l10n) {
+    final price = LabeledField(
+      label: l10n.piecePrice,
+      controller: _price,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [
+        // Пропускає лише те, що стане ціною.
+        FilteringTextInputFormatter.allow(RegExp(r'^\d{1,7}([.,]\d{0,2})?')),
+      ],
+      textInputAction: TextInputAction.done,
+    );
+    final count = CountField(
+      count: _count,
+      max: maxSeriesSize,
+      onChanged: (count) => setState(() => _count = count),
+    );
+    final media = MediaQuery.of(context);
+    final fitsInRow =
+        media.size.width >= _minWidthForRow &&
+        media.textScaler.scale(1) <= TextScaleLimits.fieldsInRow;
+
+    if (!fitsInRow) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Spacing.md,
+        children: [price, count],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Spacing.md,
+        children: [
+          Expanded(child: price),
+          Expanded(child: count),
+        ],
       ),
     );
   }
@@ -186,7 +222,10 @@ class _SavedPieceFormState extends State<SavedPieceForm> {
   Future<void> _close({required bool evenIfFailed}) async {
     if (_isClosing) return;
     _isClosing = true;
-    final isSaved = await _save();
+    // Копії створюються лише тут: під час автозбереження кількість ще можуть
+    // змінити, і зайві вироби довелося б видаляти.
+    final isSaved =
+        await _save() && (_count == 1 || await widget.onMakeSeries(_count));
     if (!mounted) return;
     if (isSaved || evenIfFailed) {
       widget.onClose();

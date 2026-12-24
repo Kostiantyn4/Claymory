@@ -10,6 +10,7 @@ final class InMemoryStudioStore implements StudioStore {
   Map<String, Piece> _pieces;
   List<StageTransition> _transitions = [];
   List<Photo> _photos = [];
+  List<Design> _designs = [];
 
   /// Імітує збій бази під час запису в журнал.
   bool failOnAddTransitions = false;
@@ -20,6 +21,8 @@ final class InMemoryStudioStore implements StudioStore {
   List<StageTransition> get transitions => List.unmodifiable(_transitions);
 
   List<Photo> get photos => List.unmodifiable(_photos);
+
+  List<Design> get designs => List.unmodifiable(_designs);
 
   List<Piece> get pieces => List.unmodifiable(_pieces.values);
 
@@ -35,12 +38,14 @@ final class InMemoryStudioStore implements StudioStore {
     final piecesBefore = Map.of(_pieces);
     final transitionsBefore = List.of(_transitions);
     final photosBefore = List.of(_photos);
+    final designsBefore = List.of(_designs);
     try {
       return await action(_InMemoryTransaction(this));
     } on Object {
       _pieces = piecesBefore;
       _transitions = transitionsBefore;
       _photos = photosBefore;
+      _designs = designsBefore;
       rethrow;
     }
   }
@@ -83,6 +88,19 @@ final class _InMemoryTransaction implements StudioTransaction {
     for (final photo in _store._photos)
       if (photo.pieceId == pieceId) photo,
   ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+  @override
+  Future<void> addDesign(Design design) async => _store._designs.add(design);
+
+  @override
+  Future<Photo?> seriesPhotoOf(String pieceId) async {
+    final designId = _store._pieces[pieceId]?.designId;
+    final photoId = _store._designs
+        .where((design) => design.id == designId)
+        .firstOrNull
+        ?.referencePhotoId;
+    return _store._photos.where((photo) => photo.id == photoId).firstOrNull;
+  }
 
   @override
   Future<void> setPhotosStage(String pieceId, PieceStage stage) async {

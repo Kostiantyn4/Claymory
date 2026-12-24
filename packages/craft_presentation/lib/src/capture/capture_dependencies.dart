@@ -12,6 +12,7 @@ final class CaptureDependencies {
   const CaptureDependencies({
     required this.capturePiece,
     required this.describeNewPiece,
+    required this.makeSeries,
     required this.piecePhotos,
     required this.createCamera,
     required this.pickGalleryPhoto,
@@ -20,6 +21,7 @@ final class CaptureDependencies {
 
   final CapturePiece capturePiece;
   final DescribeNewPiece describeNewPiece;
+  final MakeSeries makeSeries;
   final PiecePhotos piecePhotos;
 
   /// Кожен екран зйомки має власну камеру й сам її звільняє.

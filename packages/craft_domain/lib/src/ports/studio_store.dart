@@ -1,3 +1,4 @@
+import '../entities/design.dart';
 import '../entities/photo.dart';
 import '../entities/piece.dart';
 import '../entities/stage_transition.dart';
@@ -27,6 +28,11 @@ abstract interface class StudioTransaction {
 
   /// Фото виробу, найновіші спочатку.
   Future<List<Photo>> photosOfPiece(String pieceId);
+
+  Future<void> addDesign(Design design);
+
+  /// Спільне фото серії, до якої належить виріб, або null.
+  Future<Photo?> seriesPhotoOf(String pieceId);
 
   /// Виправляє етап зйомки в усіх фото виробу.
   Future<void> setPhotosStage(String pieceId, PieceStage stage);

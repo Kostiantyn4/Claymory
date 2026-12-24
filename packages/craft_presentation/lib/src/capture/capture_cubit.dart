@@ -12,12 +12,14 @@ class CaptureCubit extends Cubit<CaptureState> {
   CaptureCubit({
     required CapturePiece capturePiece,
     required DescribeNewPiece describeNewPiece,
+    required MakeSeries makeSeries,
     required PiecePhotos piecePhotos,
     required PickPhoto pickGalleryPhoto,
     required CaptureCamera camera,
     required PieceStage stage,
   }) : _capturePiece = capturePiece,
        _describeNewPiece = describeNewPiece,
+       _makeSeries = makeSeries,
        _piecePhotos = piecePhotos,
        _pickGalleryPhoto = pickGalleryPhoto,
        _camera = camera,
@@ -26,6 +28,7 @@ class CaptureCubit extends Cubit<CaptureState> {
 
   final CapturePiece _capturePiece;
   final DescribeNewPiece _describeNewPiece;
+  final MakeSeries _makeSeries;
   final PiecePhotos _piecePhotos;
   final PickPhoto _pickGalleryPhoto;
   final CaptureCamera _camera;
@@ -128,13 +131,22 @@ class CaptureCubit extends Cubit<CaptureState> {
       _emit(CaptureSaved(piece, photoPath: current.photoPath));
       return true;
     } on Exception {
-      _emit(
-        CaptureSaved(
-          current.piece,
-          photoPath: current.photoPath,
-          error: CaptureError.detailsNotSaved,
-        ),
-      );
+      _emitSavedWithError(current, CaptureError.detailsNotSaved);
+      return false;
+    }
+  }
+
+  /// Доповнює збережений виріб до серії з [size] однакових.
+  ///
+  /// Повертає false, якщо не вдалося: тоді не створено жодної копії.
+  Future<bool> makeSeries(int size) async {
+    final current = state;
+    if (current is! CaptureSaved) return false;
+    try {
+      await _makeSeries(current.piece.id, size: size);
+      return true;
+    } on Exception {
+      _emitSavedWithError(current, CaptureError.seriesNotSaved);
       return false;
     }
   }
@@ -232,6 +244,10 @@ class CaptureCubit extends Cubit<CaptureState> {
       // Мініатюра створиться, коли її попросить список.
     }
   }
+
+  void _emitSavedWithError(CaptureSaved saved, CaptureError error) => _emit(
+    CaptureSaved(saved.piece, photoPath: saved.photoPath, error: error),
+  );
 
   void _emit(CaptureState state) {
     if (!isClosed) emit(state);

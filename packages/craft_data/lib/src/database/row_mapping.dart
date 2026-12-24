@@ -38,6 +38,14 @@ extension PieceMapping on Piece {
   );
 }
 
+extension DesignMapping on Design {
+  DesignsCompanion toCompanion() => DesignsCompanion.insert(
+    id: id,
+    name: Value(name),
+    referencePhotoId: Value(referencePhotoId),
+  );
+}
+
 extension PhotoRowMapping on PhotoRow {
   Photo toDomain() => Photo(
     id: id,

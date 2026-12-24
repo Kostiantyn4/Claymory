@@ -19,6 +19,7 @@ export 'src/rules/price.dart';
 export 'src/rules/short_code.dart';
 export 'src/use_cases/capture_piece.dart';
 export 'src/use_cases/describe_new_piece.dart';
+export 'src/use_cases/make_series.dart';
 export 'src/use_cases/move_pieces.dart';
 export 'src/use_cases/piece_photos.dart';
 export 'src/use_cases/undo_move.dart';

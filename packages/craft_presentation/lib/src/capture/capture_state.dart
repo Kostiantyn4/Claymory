@@ -3,7 +3,7 @@ import 'package:craft_domain/craft_domain.dart';
 import 'capture_camera.dart';
 
 /// Що не вдалося. Екран пояснює це один раз.
-enum CaptureError { photoNotSaved, pieceNotSaved, detailsNotSaved }
+enum CaptureError { photoNotSaved, pieceNotSaved, detailsNotSaved, seriesNotSaved }
 
 sealed class CaptureState {
   const CaptureState();
